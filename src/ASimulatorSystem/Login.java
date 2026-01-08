@@ -2,8 +2,15 @@ package ASimulatorSystem;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 
-public class Login extends JFrame{
+// user kuch action perform krta hai agr UI p i need to implement logic for it and this done using interface called ActionListener
+
+public class Login extends JFrame implements ActionListener{
+
+    JButton login, signup, clear;
+    JTextField cardTextField;
+    JPasswordField pinTextField;
 
     Login(){
         setTitle("AUTOMATED TELLER MACHINE");
@@ -39,8 +46,9 @@ public class Login extends JFrame{
         cardNo.setBounds(120, 150, 150, 30);
         add(cardNo);
 
-        JTextField cardTextField = new JTextField(); 
+        cardTextField = new JTextField(); 
         cardTextField.setBounds(300, 150, 230, 30);
+        cardTextField.setFont(new Font("Arial", Font.BOLD, 14));
         add(cardTextField);
 
         JLabel pin = new JLabel("PIN:");
@@ -48,27 +56,31 @@ public class Login extends JFrame{
         pin.setBounds(120, 220, 250, 30);
         add(pin);
 
-        JTextField pinTextField = new JTextField(); 
+        pinTextField = new JPasswordField(); 
         pinTextField.setBounds(300, 220, 230, 30);
+        pinTextField.setFont(new Font("Arial", Font.BOLD, 14));
         add(pinTextField);
 
 
-        JButton login = new JButton("SIGN IN");
+        login = new JButton("SIGN IN");
         login.setBounds(300, 300, 100, 30);
         login.setBackground(Color.BLACK);
         login.setForeground(Color.WHITE);
+        login.addActionListener(this);
         add(login);
 
-        JButton clear = new JButton("CLEAR");
+        clear = new JButton("CLEAR");
         clear.setBounds(430, 300, 100, 30);
         clear.setBackground(Color.BLACK);
         clear.setForeground(Color.WHITE);
+        clear.addActionListener(this);
         add(clear);
 
-        JButton signup = new JButton("SIGN UP");
+        signup = new JButton("SIGN UP");
         signup.setBounds(300, 350, 230, 30);
         signup.setBackground(Color.BLACK);
         signup.setForeground(Color.WHITE);
+        signup.addActionListener(this);
         add(signup);
 
         // Now we will change the color of the frame
@@ -79,6 +91,17 @@ public class Login extends JFrame{
         setVisible(true); // by default frame is not visible we need to call this function to make it visible
 
         setLocation(350, 200); // Every frame by default has origin from top left so we can change it
+    }
+
+    public void actionPerformed(ActionEvent ae){
+        if(ae.getSource() == clear){
+            cardTextField.setText("");
+            pinTextField.setText("");
+        }else if(ae.getSource() == login){
+
+        }else if(ae.getSource() == signup){
+
+        }
     }
 
     public static void main(String[] args) {
